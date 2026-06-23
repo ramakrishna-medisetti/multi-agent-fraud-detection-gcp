@@ -1,0 +1,23 @@
+# Terraform Local Cache & State
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+.terraform.tfstate.lock.info
+
+# Python Virtual Envs & Caches
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# OS / IDE Configurations
+.DS_Store
+.vscode/
+.idea/
+
+# Local Runtime Environment
+.env
