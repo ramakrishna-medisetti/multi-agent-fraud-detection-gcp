@@ -1,0 +1,17 @@
+project_id: agentic-fraud-poc-1782221815
+topic_id: transactions-topic
+event_count: 25
+sleep_seconds: 0.2
+
+fraud_patterns:
+  high_amount_threshold: 50000
+  velocity_spike_threshold: 3.0
+  risky_countries:
+    - RU
+    - KP
+    - IR
+    - NG
+  risky_merchant_categories:
+    - CRYPTO
+    - GAMBLING
+    - HIGH_VALUE_ELECTRONICS
