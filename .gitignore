@@ -22,3 +22,11 @@ venv/
 # Local Runtime Environment
 .env
 dataflow/venv/
+
+# Week 7 local RAG runtime artifacts
+rag/.venv/
+rag/output/
+rag/vector_store/local_index/*
+!rag/vector_store/local_index/.gitkeep
+__pycache__/
+*.pyc
