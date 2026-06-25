@@ -1,0 +1,116 @@
+TRUNCATE TABLE `agentic-fraud-poc-1782221815.fraud_semantic.knowledge_document_metadata`;
+
+INSERT INTO `agentic-fraud-poc-1782221815.fraud_semantic.knowledge_document_metadata`
+(
+  document_id,
+  document_type,
+  title,
+  domain,
+  risk_category,
+  gcs_uri,
+  version,
+  effective_date,
+  owner,
+  tags,
+  created_at,
+  updated_at
+)
+VALUES
+(
+  'aml_high_risk_countries',
+  'AML_POLICY',
+  'AML Policy: High-Risk Countries',
+  'Fraud Risk',
+  'High-Risk Geography',
+  'gs://agentic-fraud-poc-1782221815-aml-documents/knowledge_base/aml_policies/aml_policy_high_risk_countries.md',
+  'v1.0',
+  DATE '2026-06-25',
+  'Fraud Risk Team',
+  ['aml', 'high_risk_country', 'policy', 'fraud'],
+  CURRENT_TIMESTAMP(),
+  CURRENT_TIMESTAMP()
+),
+(
+  'aml_crypto_transactions',
+  'AML_POLICY',
+  'AML Policy: Crypto Transaction Risk',
+  'Fraud Risk',
+  'Crypto Merchant Risk',
+  'gs://agentic-fraud-poc-1782221815-aml-documents/knowledge_base/aml_policies/aml_policy_crypto_transactions.md',
+  'v1.0',
+  DATE '2026-06-25',
+  'Fraud Risk Team',
+  ['aml', 'crypto', 'merchant_risk', 'policy'],
+  CURRENT_TIMESTAMP(),
+  CURRENT_TIMESTAMP()
+),
+(
+  'aml_structuring_velocity',
+  'AML_POLICY',
+  'AML Policy: Structuring and Velocity Monitoring',
+  'Fraud Risk',
+  'Velocity Risk',
+  'gs://agentic-fraud-poc-1782221815-aml-documents/knowledge_base/aml_policies/aml_policy_structuring.md',
+  'v1.0',
+  DATE '2026-06-25',
+  'Fraud Risk Team',
+  ['aml', 'velocity', 'structuring', 'policy'],
+  CURRENT_TIMESTAMP(),
+  CURRENT_TIMESTAMP()
+),
+(
+  'case_crypto_high_value_cross_border',
+  'FRAUD_CASE_PATTERN',
+  'Fraud Case Pattern: High-Value Crypto Cross-Border Transaction',
+  'Fraud Investigation',
+  'Crypto Cross-Border Fraud',
+  'gs://agentic-fraud-poc-1782221815-aml-documents/knowledge_base/fraud_cases/case_crypto_high_value_cross_border.md',
+  'v1.0',
+  DATE '2026-06-25',
+  'Fraud Operations',
+  ['case_pattern', 'crypto', 'cross_border', 'high_value'],
+  CURRENT_TIMESTAMP(),
+  CURRENT_TIMESTAMP()
+),
+(
+  'case_gambling_velocity_pattern',
+  'FRAUD_CASE_PATTERN',
+  'Fraud Case Pattern: Gambling Merchant Velocity Risk',
+  'Fraud Investigation',
+  'Gambling Velocity Risk',
+  'gs://agentic-fraud-poc-1782221815-aml-documents/knowledge_base/fraud_cases/case_gambling_velocity_pattern.md',
+  'v1.0',
+  DATE '2026-06-25',
+  'Fraud Operations',
+  ['case_pattern', 'gambling', 'velocity', 'merchant_risk'],
+  CURRENT_TIMESTAMP(),
+  CURRENT_TIMESTAMP()
+),
+(
+  'case_card_not_present_device_risk',
+  'FRAUD_CASE_PATTERN',
+  'Fraud Case Pattern: Card-Not-Present Device Risk',
+  'Fraud Investigation',
+  'Device and Channel Risk',
+  'gs://agentic-fraud-poc-1782221815-aml-documents/knowledge_base/fraud_cases/case_card_not_present_device_risk.md',
+  'v1.0',
+  DATE '2026-06-25',
+  'Fraud Operations',
+  ['case_pattern', 'card_not_present', 'device_risk', 'channel_risk'],
+  CURRENT_TIMESTAMP(),
+  CURRENT_TIMESTAMP()
+),
+(
+  'fraud_risk_review_guidelines',
+  'REGULATORY_GUIDELINE',
+  'Fraud Risk Review Guidelines',
+  'Governance',
+  'Decision Governance',
+  'gs://agentic-fraud-poc-1782221815-aml-documents/knowledge_base/regulatory_guidelines/fraud_risk_review_guidelines.md',
+  'v1.0',
+  DATE '2026-06-25',
+  'Risk Governance Team',
+  ['governance', 'audit', 'human_in_the_loop', 'explainability'],
+  CURRENT_TIMESTAMP(),
+  CURRENT_TIMESTAMP()
+);
