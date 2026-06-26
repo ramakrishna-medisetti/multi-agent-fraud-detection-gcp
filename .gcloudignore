@@ -1,0 +1,14 @@
+.git
+.gitignore
+.gcloudignore
+
+rag/.venv/
+rag/output/
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+.DS_Store
