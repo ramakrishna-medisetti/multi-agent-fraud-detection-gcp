@@ -1,3 +1,5 @@
 scikit-learn
 joblib
 scipy
+google-genai
+google-cloud-bigquery
