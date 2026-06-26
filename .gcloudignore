@@ -2,13 +2,30 @@
 .gitignore
 .gcloudignore
 
+# Python environments and caches
+.venv/
+venv/
+env/
 rag/.venv/
-rag/output/
-
-__pycache__/
+**/__pycache__/
 *.pyc
 *.pyo
 *.pyd
 .pytest_cache/
 
+# Runtime outputs
+rag/output/
+rag/vector_store/local_index/
+*.log
+*.tmp
+
+# Terraform/local state
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+
+# OS/editor files
 .DS_Store
+.vscode/
+.idea/

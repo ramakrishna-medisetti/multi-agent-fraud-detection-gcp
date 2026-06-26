@@ -12,6 +12,8 @@ RUN pip install --no-cache-dir -r /app/api/requirements.txt
 
 COPY . /app
 
+RUN python rag/ingest_knowledge_base.py
+
 EXPOSE 8080
 
 CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port ${PORT}"]
