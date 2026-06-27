@@ -1,0 +1,83 @@
+steps:
+  - name: "python:3.12-slim"
+    id: "python-compile-validation"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        pip install --no-cache-dir -r api/requirements.txt
+        python -m py_compile \
+          api/security.py \
+          api/logging_utils.py \
+          api/schemas.py \
+          api/main.py \
+          agents/agent_state.py \
+          agents/retrieval_agent.py \
+          agents/analysis_agent.py \
+          agents/governance_agent.py \
+          agents/decision_agent.py \
+          agents/multi_agent_orchestrator.py \
+          rag/retrieve_policy_context.py \
+          rag/ingest_knowledge_base.py
+
+  - name: "gcr.io/cloud-builders/docker"
+    id: "docker-build"
+    args:
+      - "build"
+      - "-f"
+      - "deployment/Dockerfile"
+      - "-t"
+      - "${_IMAGE_NAME}"
+      - "."
+
+  - name: "gcr.io/cloud-builders/docker"
+    id: "docker-push"
+    args:
+      - "push"
+      - "${_IMAGE_NAME}"
+
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk:slim"
+    id: "deploy-cloud-run"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        gcloud run deploy "${_SERVICE_NAME}" \
+          --image="${_IMAGE_NAME}" \
+          --region="${_REGION}" \
+          --project="${PROJECT_ID}" \
+          --service-account="${_SERVICE_ACCOUNT}" \
+          --set-env-vars=PROJECT_ID="${PROJECT_ID}",API_AUTH_ENABLED="true" \
+          --set-secrets=API_KEY="fraud-api-key:latest" \
+          --no-allow-unauthenticated
+
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk:slim"
+    id: "post-deploy-smoke-test"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        CLOUD_RUN_URL=$$(gcloud run services describe "${_SERVICE_NAME}" \
+          --region="${_REGION}" \
+          --project="${PROJECT_ID}" \
+          --format="value(status.url)")
+
+        DIRECT_STATUS=$$(curl -s -o /tmp/direct_cloudrun_response.txt -w "%{http_code}" \
+          "$${CLOUD_RUN_URL}/health")
+
+        echo "Direct Cloud Run status: $${DIRECT_STATUS}"
+
+        if [ "$${DIRECT_STATUS}" != "403" ]; then
+          echo "ERROR: Direct Cloud Run should return 403."
+          cat /tmp/direct_cloudrun_response.txt
+          exit 1
+        fi
+
+substitutions:
+  _REGION: "us-central1"
+  _SERVICE_NAME: "agentic-fraud-decision-api"
+  _SERVICE_ACCOUNT: "fraud-decision-api-sa@agentic-fraud-poc-1782221815.iam.gserviceaccount.com"
+  _IMAGE_NAME: "us-central1-docker.pkg.dev/agentic-fraud-poc-1782221815/fraud-platform-repo/agentic-fraud-decision-api:latest"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
