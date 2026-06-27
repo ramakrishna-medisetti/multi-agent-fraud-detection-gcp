@@ -5,11 +5,11 @@ import time
 import uuid
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 
 from api.logging_utils import get_json_logger, log_event
 from api.schemas import FraudDecisionRequest, FraudDecisionResponse, HealthResponse
-
+from api.security import verify_api_key
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 AGENTS_DIR = REPO_ROOT / "agents"
@@ -68,7 +68,11 @@ def health_check():
 
 
 @app.post("/fraud-decision", response_model=FraudDecisionResponse)
-def fraud_decision(payload: FraudDecisionRequest, http_request: Request):
+def fraud_decision(
+    payload: FraudDecisionRequest,
+    http_request: Request,
+    _: None = Depends(verify_api_key),
+):
     request_id = getattr(http_request.state, "request_id", str(uuid.uuid4()))
     transaction_id = payload.transaction.get("transaction_id")
     start_time = time.time()

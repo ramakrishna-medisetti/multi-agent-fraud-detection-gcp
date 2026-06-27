@@ -52,7 +52,8 @@ gcloud run deploy "${SERVICE_NAME}" \
   --platform managed \
   --allow-unauthenticated \
   --service-account="${SERVICE_ACCOUNT_EMAIL}" \
-  --set-env-vars PROJECT_ID="${PROJECT_ID}" \
+  --set-env-vars PROJECT_ID="${PROJECT_ID}",API_AUTH_ENABLED="true" \
+  --set-secrets API_KEY="fraud-api-key:latest" \
   --memory 1Gi \
   --cpu 1 \
   --timeout 300 \
