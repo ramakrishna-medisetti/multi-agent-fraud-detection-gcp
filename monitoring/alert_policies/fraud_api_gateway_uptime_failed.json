@@ -1,0 +1,36 @@
+{
+  "displayName": "Fraud API Gateway - Uptime Check Failed",
+  "enabled": true,
+  "combiner": "OR",
+  "notificationChannels": [
+    "projects/agentic-fraud-poc-1782221815/notificationChannels/8964636674586520498"
+  ],
+  "documentation": {
+    "content": "API Gateway health uptime check failed. Check API Gateway, Cloud Run backend, recent deployments, Cloud Run logs, and Cloud Monitoring uptime status.",
+    "mimeType": "text/markdown"
+  },
+  "conditions": [
+    {
+      "displayName": "API Gateway uptime check failed",
+      "conditionThreshold": {
+        "filter": "metric.type=\"monitoring.googleapis.com/uptime_check/check_passed\" AND metric.labels.check_id=\"fraud-api-gateway-health-uptime-check-tsbBp3JAOVk\" AND resource.type=\"uptime_url\"",
+        "aggregations": [
+          {
+            "alignmentPeriod": "300s",
+            "perSeriesAligner": "ALIGN_FRACTION_TRUE",
+            "crossSeriesReducer": "REDUCE_MEAN",
+            "groupByFields": [
+              "metric.label.check_id"
+            ]
+          }
+        ],
+        "comparison": "COMPARISON_LT",
+        "thresholdValue": 1,
+        "duration": "300s",
+        "trigger": {
+          "count": 1
+        }
+      }
+    }
+  ]
+}

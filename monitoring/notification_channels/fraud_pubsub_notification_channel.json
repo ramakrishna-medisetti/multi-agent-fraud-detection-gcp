@@ -1,0 +1,9 @@
+{
+  "type": "pubsub",
+  "displayName": "Fraud API PubSub Alerts Channel",
+  "description": "Pub/Sub notification channel for Agentic Fraud API alerts.",
+  "enabled": true,
+  "labels": {
+    "topic": "projects/agentic-fraud-poc-1782221815/topics/fraud-alerts-topic"
+  }
+}
