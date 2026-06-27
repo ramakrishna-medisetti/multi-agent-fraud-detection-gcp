@@ -1,0 +1,30 @@
+{
+  "displayName": "Fraud API - Server Errors Detected",
+  "enabled": true,
+  "combiner": "OR",
+  "documentation": {
+    "content": "Server-side 5xx responses were detected for the Agentic Fraud Decision API. Review Cloud Run logs and recent deployments.",
+    "mimeType": "text/markdown"
+  },
+  "conditions": [
+    {
+      "displayName": "Server error count greater than zero",
+      "conditionThreshold": {
+        "filter": "metric.type=\"logging.googleapis.com/user/fraud_api_server_error_count\" AND resource.type=\"cloud_run_revision\"",
+        "aggregations": [
+          {
+            "alignmentPeriod": "60s",
+            "perSeriesAligner": "ALIGN_DELTA",
+            "crossSeriesReducer": "REDUCE_SUM"
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0,
+        "duration": "60s",
+        "trigger": {
+          "count": 1
+        }
+      }
+    }
+  ]
+}

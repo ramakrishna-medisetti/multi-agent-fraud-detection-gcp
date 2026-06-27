@@ -1,0 +1,30 @@
+{
+  "displayName": "Fraud API - Unauthorized Request Spike",
+  "enabled": true,
+  "combiner": "OR",
+  "documentation": {
+    "content": "Unauthorized or forbidden API requests increased. Review API Gateway usage, API key handling, and potential misuse.",
+    "mimeType": "text/markdown"
+  },
+  "conditions": [
+    {
+      "displayName": "Unauthorized request count greater than ten in five minutes",
+      "conditionThreshold": {
+        "filter": "metric.type=\"logging.googleapis.com/user/fraud_api_unauthorized_count\" AND resource.type=\"cloud_run_revision\"",
+        "aggregations": [
+          {
+            "alignmentPeriod": "300s",
+            "perSeriesAligner": "ALIGN_DELTA",
+            "crossSeriesReducer": "REDUCE_SUM"
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 10,
+        "duration": "300s",
+        "trigger": {
+          "count": 1
+        }
+      }
+    }
+  ]
+}

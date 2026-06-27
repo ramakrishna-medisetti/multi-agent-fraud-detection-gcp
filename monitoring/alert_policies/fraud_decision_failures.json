@@ -1,0 +1,30 @@
+{
+  "displayName": "Fraud API - Decision Workflow Failures",
+  "enabled": true,
+  "combiner": "OR",
+  "documentation": {
+    "content": "Fraud decision workflow failures were detected. Review fraud_decision_failed logs, BigQuery audit writes, and agent orchestration errors.",
+    "mimeType": "text/markdown"
+  },
+  "conditions": [
+    {
+      "displayName": "Fraud decision failure count greater than zero",
+      "conditionThreshold": {
+        "filter": "metric.type=\"logging.googleapis.com/user/fraud_decision_failed_count\" AND resource.type=\"cloud_run_revision\"",
+        "aggregations": [
+          {
+            "alignmentPeriod": "60s",
+            "perSeriesAligner": "ALIGN_DELTA",
+            "crossSeriesReducer": "REDUCE_SUM"
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0,
+        "duration": "60s",
+        "trigger": {
+          "count": 1
+        }
+      }
+    }
+  ]
+}
