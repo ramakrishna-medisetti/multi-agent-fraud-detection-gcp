@@ -19,6 +19,7 @@ class FraudDecisionRequest(BaseModel):
 
 
 class FraudDecisionResponse(BaseModel):
+    request_id: Optional[str]
     transaction_id: Optional[str]
     final_action: Optional[str]
     decision_confidence: Optional[str]
