@@ -50,7 +50,7 @@ gcloud run deploy "${SERVICE_NAME}" \
   --image "${IMAGE_NAME}" \
   --region "${REGION}" \
   --platform managed \
-  --allow-unauthenticated \
+  --no-allow-unauthenticated \
   --service-account="${SERVICE_ACCOUNT_EMAIL}" \
   --set-env-vars PROJECT_ID="${PROJECT_ID}",API_AUTH_ENABLED="true" \
   --set-secrets API_KEY="fraud-api-key:latest" \
