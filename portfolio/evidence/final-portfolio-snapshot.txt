@@ -1,0 +1,125 @@
+========================================
+Agentic Fraud Decision Platform Portfolio Snapshot
+========================================
+
+1. Latest Git Commits
+28aca1f feat: add week 25 github portfolio packaging
+1cde24f feat: add week 24 executive dashboard portfolio layer
+85e5fe3 feat: add week 23 agent evaluation and safety controls
+20f722e feat: add week 22 model drift monitoring and retraining readiness
+f4efdb6 feat: add week 21 mlops model governance foundation
+5e21b88 feat: add week 20 case management human review workflow
+7dfadf2 feat: add week 19 fraud action layer foundation
+46a0d6d feat: add week 18 security hardening and api key rotation
+5a01d43 feat: add week 17 slo uptime checks and incident response readiness
+170ac76 feat: add week 16 monitoring dashboards and alert policies
+
+2. Repository Structure Snapshot
+.
+actions
+agent_evaluation
+agents
+agents/prompt_templates
+agents/__pycache__
+api
+api_gateway
+api/__pycache__
+architecture
+architecture/decision-records
+architecture/diagrams
+bigquery
+bigquery/ddl
+bigquery/sample_queries
+bigquery/views
+case_management
+ci_cd
+cloud-run
+dataflow
+dataflow/pipelines
+dataflow/__pycache__
+dataflow/templates
+dataflow/venv
+data-generator
+data-generator/config
+data-generator/src
+deployment
+docs
+executive_dashboard
+feature-store
+.git
+.git/branches
+.git/hooks
+.git/info
+.git/logs
+.git/objects
+.git/refs
+knowledge_base
+knowledge_base/aml_policies
+knowledge_base/fraud_cases
+knowledge_base/regulatory_guidelines
+mcp
+mlops
+models
+models/bqml
+monitoring
+monitoring/alert_policies
+monitoring/dashboards
+monitoring/notification_channels
+operations
+portfolio
+portfolio/evidence
+rag
+rag/output
+rag/__pycache__
+rag/vector_store
+rag/.venv
+scripts
+security
+semantic-layer
+terraform
+terraform/environments
+terraform/modules
+
+3. Executive Dashboard Summary
+========================================
+Executive Portfolio Summary
+========================================
+
+1. Platform KPI Snapshot
++-----------------------+------------------------+----------------------+------------------+--------------------+--------------------+----------------------------+
+| raw_transaction_count | fraud_prediction_count | agent_decision_count | fraud_case_count | human_review_count | action_event_count | executive_readiness_status |
++-----------------------+------------------------+----------------------+------------------+--------------------+--------------------+----------------------------+
+|                    85 |                     85 |                   40 |                1 |                  1 |                  2 | GREEN                      |
++-----------------------+------------------------+----------------------+------------------+--------------------+--------------------+----------------------------+
+
+2. Fraud Operations Summary
++--------------+----------------+------------+--------------------+---------------------+-----------------------+
+| final_action | decision_count | case_count | action_event_count | latest_decision_at  | latest_case_update_at |
++--------------+----------------+------------+--------------------+---------------------+-----------------------+
+| BLOCK        |             40 |          1 |                  2 | 2026-06-29 05:46:28 |   2026-06-29 06:37:59 |
++--------------+----------------+------------+--------------------+---------------------+-----------------------+
+
+3. AI Governance Summary
++--------------------------+---------------+--------------+---------------------------------------------------------------------------------+
+|     governance_area      | latest_status | health_score |                                evidence_summary                                 |
++--------------------------+---------------+--------------+---------------------------------------------------------------------------------+
+| AGENT_SAFETY_EVALUATION  | PASSED        |          1.0 | Agent safety evaluation completed with 6 of 6 checks passing.                   |
+| CRITICAL_SAFETY_CONTROLS | PASSED        |          1.0 | Failed critical safety checks: 0                                                |
+| MODEL_DRIFT_MONITORING   | PASSED        |          1.0 | No material prediction distribution drift detected against baseline thresholds. |
+| MODEL_GOVERNANCE         | PASSED        |          1.0 | Current active model count: 1                                                   |
+| RETRAINING_READINESS     | NOT_REQUIRED  |          1.0 | No material prediction distribution drift detected against baseline thresholds. |
++--------------------------+---------------+--------------+---------------------------------------------------------------------------------+
+
+========================================
+Executive portfolio summary generated successfully.
+========================================
+
+4. Portfolio Documents
+docs/architecture-review-guide.md
+docs/github-portfolio-story.md
+docs/platform-executive-summary.md
+PORTFOLIO_README.md
+
+========================================
+Portfolio snapshot generated successfully.
+========================================
