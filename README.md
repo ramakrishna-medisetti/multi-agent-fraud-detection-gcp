@@ -1,17 +1,33 @@
-# Multi-Agentic Fraud Detection Platform on Google Cloud
+# Agentic Fraud Decision Intelligence Platform on Google Cloud
 
-This repository contains a production-style, cost-optimized prototype of an enterprise-grade Multi-Agentic Fraud Detection and Decision Intelligence Platform on Google Cloud.
+This repository showcases an enterprise-grade agentic AI fraud decision platform built on Google Cloud.
 
-## Business Objective
-Detect, explain, and act on suspicious banking transactions in real time while maintaining complete explainability, governance, auditability, and human oversight.
+The platform demonstrates streaming ingestion, BigQuery-based analytics, BigQuery ML fraud scoring, RAG-based policy grounding, Gemini-powered fraud explanation, multi-agent decision orchestration, Cloud Run APIs, API Gateway security, monitoring, SLOs, MLOps governance, model drift checks, human review workflows, agent safety evaluation, and executive KPI dashboards.
 
-## Target Architecture Flow
-Transaction Systems → Pub/Sub Ingestion → Dataflow Streaming Engine → BigQuery Warehouse Layers → Predictive AI/ML Layer → RAG Policy Grounding → Multi-Agent Orchestration (Gemini Agent Platform) → Cloud Run Action Gateways → Unified Logging & Evaluation
+## Executive Outcome
 
-## Week 1 Baseline Infrastructure (Deployed)
-- **State Management:** Secure, version-controlled remote backend utilizing Google Cloud Storage.
-- **Ingestion Grid:** Resilient Pub/Sub event streams configured with a dedicated Dead-Letter Queue (DLQ) topology.
-- **Data Warehouse:** Multi-tiered BigQuery datasets segmenting raw events, curated profiles, engineered machine learning features, and security audit logs.
-- **Container Registry:** Regional Artifact Registry setup prepared to host upcoming streaming applications and MCP gateways.
+Executive readiness status: GREEN
+Model governance status: PASSED
+Model drift status: PASSED
+Agent safety evaluation status: PASSED
+Failed critical safety checks: 0
 
-All core infrastructure is defined and maintained strictly via Infrastructure as Code (Terraform) to guarantee repeatable deployments.
+## Architecture Highlights
+
+- Pub/Sub and Dataflow streaming ingestion
+- BigQuery raw, curated, ML, semantic, and audit layers
+- BigQuery ML fraud prediction model
+- RAG policy grounding using AML knowledge base
+- Gemini fraud explanation agent
+- Multi-agent workflow for retrieval, analysis, governance, and decisioning
+- Cloud Run fraud decision API
+- API Gateway and Secret Manager security controls
+- Cloud Monitoring dashboards, alerts, uptime checks, and SLOs
+- Human review and case management workflow
+- MLOps registry, model governance, drift checks, and retraining readiness
+- Agent safety evaluation and responsible AI controls
+- Executive dashboard views for portfolio storytelling
+
+## Portfolio Positioning
+
+This project positions the builder as a Principal Data and AI Architect capable of designing enterprise decision intelligence platforms across data engineering, BI, AI, MLOps, governance, security, and executive analytics.
